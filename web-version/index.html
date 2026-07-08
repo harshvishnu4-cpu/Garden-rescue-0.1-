@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#7ec4ec">
+    <meta name="color-scheme" content="light">
+    <title>The Garden Rescue Mission — Level 1</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🌱</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Fills the window; the stage is a fixed 1920x1080 canvas scaled to fit (like the Unity WebGL build). -->
+    <div class="viewport" id="viewport">
+        <div class="stage" id="game">
+
+            <!-- ===== Garden background ===== -->
+            <img class="bg" src="assets/bg.png" alt="" aria-hidden="true">
+
+            <!-- ===== Sound toggle ===== -->
+            <button class="mute" id="muteBtn" type="button" aria-label="Toggle sound">🔊</button>
+
+            <!-- ===== Instruction bar (character + speech) ===== -->
+            <div class="instruction-bar" id="gameScreen">
+                <img class="bar-plank" src="assets/bar.png" alt="" aria-hidden="true">
+                <div class="avatar" aria-hidden="true">
+                    <img class="avatar-frame" src="assets/avatar-frame.png" alt="">
+                    <img class="avatar-girl" src="assets/avatar.png" alt="">
+                </div>
+                <div class="speech" role="status" aria-live="polite" aria-atomic="true">
+                    <p id="instructionText"></p>
+                </div>
+            </div>
+
+            <div class="level-badge" id="levelBadge">Level 1</div>
+
+            <!-- ===== Equation trays (tutorial) / seed source (planting) ===== -->
+            <div class="trays" id="trays">
+                <div class="tray red" id="redTray">
+                    <div class="tray-seeds"></div>
+                    <div class="count-badge" data-count></div>
+                </div>
+                <div class="op" id="op1">+</div>
+                <div class="tray orange" id="orangeTray">
+                    <div class="tray-seeds"></div>
+                    <div class="count-badge" data-count></div>
+                </div>
+                <div class="op" id="op2">=</div>
+                <div class="tray total" id="totalTray">
+                    <div class="tray-seeds"></div>
+                    <div class="count-badge" data-count></div>
+                </div>
+            </div>
+
+            <!-- ===== Pots (planting) ===== -->
+            <div class="pots" id="pots"></div>
+
+            <!-- ===== Controls ===== -->
+            <div class="controls">
+                <button class="btn check" id="checkBtn" type="button" hidden>Check</button>
+                <button class="btn blue" id="tryAgainBtn" type="button" hidden>Try Again</button>
+                <button class="btn blue" id="nextBtn" type="button" hidden>Next</button>
+            </div>
+
+            <!-- ===== Hint hand ===== -->
+            <img class="hint-hand" id="hintHand" src="assets/hand.gif" alt="" aria-hidden="true">
+
+            <!-- ===== Confetti ===== -->
+            <img class="confetti" id="confetti" src="assets/confetti.svg" alt="" aria-hidden="true">
+
+            <!-- ===== Intro overlay ===== -->
+            <section class="overlay intro" id="introScreen">
+                <div class="intro-card">
+                    <div class="intro-emoji">🌱</div>
+                    <h1>The Garden<br><span>Rescue Mission</span></h1>
+                    <p>Count the seeds and plant them all!</p>
+                    <button class="btn blue big" id="goBtn" type="button">▶ Play</button>
+                </div>
+            </section>
+
+            <!-- ===== Final overlay ===== -->
+            <section class="overlay final" id="finalScreen" hidden>
+                <div class="intro-card">
+                    <div class="intro-emoji">🎉</div>
+                    <h1>You did it!</h1>
+                    <p>You rescued the whole garden.<br>Great counting!</p>
+                    <button class="btn blue big" id="playAgainBtn" type="button">↻ Play Again</button>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

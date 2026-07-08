@@ -1,0 +1,256 @@
+/* =====================================================================
+   The Garden Rescue Mission — static slide
+   Pixel-accurate reproduction of Figma frame 561-6386 ("Slide 16:9 - 848"):
+   "1 red seed + 1 orange seed = 2 seeds!".
+
+   The stage is a fixed 1920x1080 canvas; the inline script scales it to fit
+   the window, so every element is positioned in exact design pixels taken
+   straight from the Figma frame.
+   ===================================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #6cb7df;
+    font-family: 'Lilita One', 'Comic Sans MS', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+.viewport {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #6cb7df;
+}
+
+/* ===== Fixed design canvas, scaled by JS ===== */
+.stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) scale(1);
+    overflow: hidden;
+    user-select: none;
+    background: #7ec4ec;
+}
+
+/* ===== Garden background (BG01 1 — 1920x1080) ===== */
+.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== Instruction bar (Group 110 — x28.55 y21.06, 1862.9 x 195) ===== */
+.instruction-bar {
+    position: absolute;
+    left: 28px;
+    top: 21px;
+    width: 1864px;
+    height: 195px;
+    z-index: 3;
+}
+
+/* wooden plank (Group 6) */
+.bar-plank {
+    position: absolute;
+    left: 128px;
+    top: 12px;
+    width: 1735px;
+    height: 171.5px;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* avatar frame (Group 7 — 194.75 x 172.6) */
+.avatar {
+    position: absolute;
+    left: 11px;
+    top: 11px;
+    width: 194.75px;
+    height: 172.6px;
+}
+
+.avatar-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.avatar-girl {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 137px;
+    width: auto;
+    transform: translate(-50%, -50%);
+}
+
+/* speech text (561:6396 — x266 y93, 45px) */
+.speech-text {
+    position: absolute;
+    left: 266px;
+    top: 93px;
+    color: #fff;
+    font-size: 45px;
+    line-height: normal;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================================
+   Equation row — 1 (red) + 1 (orange) = 2
+   ===================================================================== */
+
+/* Seed cards. The Figma component frame is 100x150 tall; the visible
+   coloured card is the bottom ~100px (inset 33% from the top). */
+.tile {
+    position: absolute;
+    border-radius: 10px;
+    box-shadow: inset 2px -2px 4px 2px #b7b7b7;
+    z-index: 2;
+}
+
+.tile.red,
+.tile.orange {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tile.red {
+    left: 612px;
+    top: 338px;
+    background: #ffd0cd;
+}
+
+.tile.orange {
+    left: 830px;
+    top: 338px;
+    background: #ffdbb3;
+}
+
+/* total tray = Figma "Tray" (white, grows to hold both seeds → 180 wide) */
+.tile.total {
+    left: 1088px;
+    top: 339px;
+    width: 180px;
+    height: 100px;
+    background: #fff;
+}
+
+/* seed image box (Figma aspect 65/90 → 46.43 x 64.29) */
+.seed {
+    display: block;
+    width: 46.43px;
+    height: 64.29px;
+}
+
+.seed img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* seeds inside the total tray sit in fixed halves either side of the divider */
+.tile.total .seed {
+    position: absolute;
+    top: 18px;
+}
+
+.tile.total .seed--red-half {
+    left: 25px;
+}
+
+.tile.total .seed--orange-half {
+    left: 113px;
+}
+
+/* dashed divider between the two halves of the total tray (Line 8) */
+.divider {
+    position: absolute;
+    left: 92px;
+    top: 10px;
+    width: 0;
+    height: 80px;
+    border-left: 2px dashed #d9d9d9;
+}
+
+/* operators "+" and "=" (561:6390 / 561:6391 — 54px, centred on x) */
+.op {
+    position: absolute;
+    top: 444px;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 54px;
+    line-height: normal;
+    white-space: nowrap;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+.op.plus {
+    left: 776.5px;
+}
+
+.op.equals {
+    left: 1040px;
+}
+
+/* gold count badges (white, 6px #fab901 border, 40px text), centred under
+   each tile. Base rule positions the red "1"; modifiers move the others. */
+.badge {
+    position: absolute;
+    top: 447px;
+    left: 662px;
+    transform: translateX(-50%);
+    min-width: 58.57px;
+    height: 56.7px;
+    padding: 0 14px;
+    border-radius: 50px;
+    background: #fff;
+    border: 6px solid #fab901;
+    display: grid;
+    place-items: center;
+    color: #4a3f01;
+    font-size: 40px;
+    line-height: 1;
+    text-shadow: 0 3.426px 0 #fab901;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+    z-index: 2;
+}
+
+.badge--orange {
+    left: 880px;
+    top: 446px;
+}
+
+.badge--total {
+    left: 1178px;
+    top: 448px;
+}

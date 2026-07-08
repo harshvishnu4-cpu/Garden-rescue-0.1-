@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#7ec4ec">
+    <meta name="color-scheme" content="light">
+    <title>The Garden Rescue Mission — 1 + 1 = 2</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🌱</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="slide.css">
+</head>
+
+<body>
+    <!-- Static, pixel-accurate reproduction of Figma frame 561-6386
+         ("Slide 16:9 - 848"): "1 red seed + 1 orange seed = 2 seeds!".
+         The stage is a fixed 1920x1080 canvas scaled to fit the window, so
+         every element sits at its exact design-pixel coordinate. -->
+    <div class="viewport">
+        <div class="stage" id="stage">
+
+            <!-- ===== Garden background (BG01 1) ===== -->
+            <img class="bg" src="assets/bg.png" alt="" aria-hidden="true">
+
+            <!-- ===== Instruction bar (Group 110) ===== -->
+            <div class="instruction-bar">
+                <img class="bar-plank" src="assets/bar.png" alt="" aria-hidden="true">
+                <div class="avatar" aria-hidden="true">
+                    <img class="avatar-frame" src="assets/avatar-frame.png" alt="">
+                    <img class="avatar-girl" src="assets/avatar.png" alt="">
+                </div>
+                <p class="speech-text">1 red seed + 1 orange seed = 2 seeds!</p>
+            </div>
+
+            <!-- ===== Equation: 1 (red) + 1 (orange) = 2 ===== -->
+
+            <!-- red seed tile -->
+            <div class="tile red">
+                <span class="seed"><img src="assets/seed-red.png" alt=""></span>
+            </div>
+            <span class="badge">1</span>
+
+            <span class="op plus">+</span>
+
+            <!-- orange seed tile -->
+            <div class="tile orange">
+                <span class="seed"><img src="assets/seed-orange.png" alt=""></span>
+            </div>
+            <span class="badge badge--orange">1</span>
+
+            <span class="op equals">=</span>
+
+            <!-- total tray: red + orange split by a dashed divider -->
+            <div class="tile total">
+                <span class="seed seed--red-half"><img src="assets/seed-red.png" alt=""></span>
+                <span class="divider" aria-hidden="true"></span>
+                <span class="seed seed--orange-half"><img src="assets/seed-orange.png" alt=""></span>
+            </div>
+            <span class="badge badge--total">2</span>
+
+        </div>
+    </div>
+
+    <script>
+        // Scale the fixed 1920x1080 stage to fit the window (letterboxed),
+        // exactly like the Unity WebGL build / the game's index.html.
+        (function () {
+            var stage = document.getElementById('stage');
+            function fit() {
+                var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+                stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+            }
+            window.addEventListener('resize', fit);
+            fit();
+        })();
+    </script>
+</body>
+
+</html>
