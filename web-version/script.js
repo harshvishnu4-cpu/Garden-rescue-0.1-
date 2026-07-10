@@ -98,7 +98,7 @@
 
     /* ---------------- Helpers ---------------- */
     const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? Math.min(ms, 120) : ms));
-    const seedImg = (kind) => `<img src="assets/seed-${kind}.png" alt="">`;
+    const seedImg = (kind) => `<img src="assets/seed-${kind}.webp" alt="">`;
     const plural = (n) => (n === 1 ? 'seed' : 'seeds');
     // number as a word for Level 1 (the designed tutorial), digits elsewhere
     const num = (n, cap) => {
@@ -204,7 +204,7 @@
             pot.setAttribute('aria-label', 'Pot ' + i);
             pot.style.animationDelay = (i * 0.02) + 's';
             pot.innerHTML =
-                '<img class="pot-base" src="assets/pot.png" alt="">' +
+                '<img class="pot-base" src="assets/pot.webp" alt="">' +
                 '<img class="pot-flower" alt="">' +
                 '<span class="pot-num">' + i + '</span>';
             frag.appendChild(pot);
@@ -223,7 +223,7 @@
 
     function sproutPot(pot, kind) {
         pot.classList.remove('glow');
-        pot.querySelector('.pot-flower').src = 'assets/flower-' + kind + '.png';
+        pot.querySelector('.pot-flower').src = 'assets/flower-' + kind + '.webp';
         pot.classList.add('sprouted');
     }
 
